@@ -134,3 +134,18 @@ input, select, textarea { font: inherit; padding: .65rem .75rem; border: 1px sol
 .swatch { display: inline-block; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1px solid #8a949b; }
 .swatch.other { background: conic-gradient(#c0392b, #e6b422, #2e8b57, #2a6fb0, #7b3fa0, #c0392b); }
 .spec-line { font-size: 1.15rem; margin: 0 0 1rem; }
+
+/* ---- Phone layout only (desktop is unchanged) ---- */
+@media (max-width: 760px) {
+  .site-header { position: static; }
+  .site-header .bar { flex-direction: column; align-items: stretch; gap: .35rem; padding: .6rem 0 .4rem; }
+  .cta-group { display: none; } /* the bottom Call/Quote bar replaces these */
+  .brand { font-size: 1.1rem; }
+  .site-header nav { flex: none; margin: 0 -1rem; padding: 0 1rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .site-header nav::-webkit-scrollbar { display: none; }
+  .site-header ul { flex-wrap: nowrap; gap: 1.2rem; white-space: nowrap; }
+  .site-header nav a { display: inline-block; padding: .45rem 0; }
+  .thumbs { grid-template-columns: repeat(2, 1fr); gap: .4rem; }
+  .estimate .amount { font-size: 1.6rem; line-height: 1.25; }
+  .spec-line { margin-bottom: .5rem; }
+}
