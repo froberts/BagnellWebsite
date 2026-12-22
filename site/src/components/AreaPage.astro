@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, albumsFor, thumb, full, area } from '../lib/data.js';
+const { areaKey, heading, intro, bullets, whoFor, videos = [], seoDescription } = Astro.props;
+const info = area(areaKey);
+const list = albumsFor(areaKey);
+const hero = list[0]?.photos[0]?.id;
+---
+<Base title={info.title} description={seoDescription} image={hero ? full(hero) : undefined}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+      <p style="margin-top:1.2rem"><a class="btn" href={`/quote/?type=${areaKey}`}>Request a Quote</a></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap two-col">
+      <div>
+        <h2>What we do</h2>
+        <ul class="ticks">{bullets.map((b) => <li>{b}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Who it's for</h2>
+        <p>{whoFor}</p>
+        <p>Send drawings, a sketch or photos and we'll tell you what we need to give you a price. Based in {site.city}, {site.state}, and mobile across northern Idaho. {site.hours}.</p>
+      </div>
+    </div>
+  </section>
+
+  {videos.length > 0 && (
+    <section class="block alt">
+      <div class="wrap">
+        <h2>See it in action</h2>
+        <div class="grid two">
+          {videos.map((v) => (
+            <video class="clip" controls preload="none" playsinline poster={`/media/video/${v}.jpg`}>
+              <source src={`/media/video/${v}.mp4`} type="video/mp4" />
+            </video>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Our {info.short.toLowerCase()} work</h2>
+      <div class="grid three">
+        {list.map((a) => (
+          <a class="card" href={`/work/${a.slug}/`} style="text-decoration:none;color:inherit">
+            <img src={thumb(a.photos[0].id)} alt={a.title} loading="lazy" width="480" height="480" />
+            <div class="body"><h3>{a.title}</h3><p>{a.blurb}</p><span class="more">{a.photos.length} photos &rarr;</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Ready for a quote?</h2>
+      <p>Tell us about your project. We reply within {site.responseTime}.</p>
+      <p><a class="btn" href={`/quote/?type=${areaKey}`}>Request a Quote</a></p>
+    </div>
+  </section>
+</Base>

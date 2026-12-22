@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactFields from '../components/ContactFields.astro';
+import FormScript from '../components/FormScript.astro';
+import { site } from '../lib/data.js';
+---
+<Base title="Request a Quote" description="Request a quote for sanitary stainless welding, aluminum fabrication, handrails or custom metalwork from Bagnell Custom Metalworks in Naples, Idaho.">
+  <section class="page-hero">
+    <div class="wrap"><h1>Request a quote</h1><p>Tell us about your project. We reply within {site.responseTime}. Want a quick price on a railing? <a href="/handrails/#calculator" style="color:#ffb36b">Use the handrail estimator</a>.</p></div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <form class="quote" data-quote="general" method="post" action="/api/quote" enctype="multipart/form-data">
+        <input type="hidden" name="formType" value="general" />
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="choices" id="typeChoices">
+            <label><input type="radio" name="projectType" value="sanitary" required /> Sanitary stainless welding</label>
+            <label><input type="radio" name="projectType" value="aluminum" /> Aluminum fabrication</label>
+            {site.steelEnabled && <label><input type="radio" name="projectType" value="steel" /> Steel fabrication</label>}
+            <label><input type="radio" name="projectType" value="handrail" /> Handrails</label>
+            <label><input type="radio" name="projectType" value="other" /> Something else</label>
+          </div>
+        </fieldset>
+
+        <fieldset id="sanitaryFields" hidden>
+          <legend>Sanitary welding details</legend>
+          <div class="row">
+            <label>Industry
+              <select name="industry">
+                <option value="">Select…</option><option>Brewery / distillery</option><option>Dairy</option><option>Food production</option><option>Beverage</option><option>Pharmaceutical / supplements</option><option>Other</option>
+              </select>
+            </label>
+            <label>Quantity <small>(approx.)</small><input name="quantity" /></label>
+          </div>
+          <div class="row" style="margin-top:1rem">
+            <label>What is it?<select name="itemKind"><option value="">Select…</option><option>Piping / tubing</option><option>Tank or vessel</option><option>Frame / stand / cart</option><option>Fittings / tri-clamp work</option><option>Repair or modification</option><option>Not sure</option></select></label>
+            <label>Material / grade <small>(if known)</small><input name="grade" placeholder="e.g. 304, 316L" /></label>
+          </div>
+          <p class="hint">Drawings, specs or photos help us quote accurately. You can attach them below.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Project details</legend>
+          <label>Describe the project<textarea name="details" rows="5" required placeholder="What it is, rough size, where it goes, and anything we should know."></textarea></label>
+          <div class="row" style="margin-top:1rem">
+            <label>When do you need it?<select name="timeline"><option>As soon as possible</option><option>Within a month</option><option>1–3 months</option><option>Flexible</option></select></label>
+            <label>Photos / drawings <small>(optional, up to 8 MB total)</small><input type="file" name="files" multiple accept="image/*,.pdf,.dwg,.dxf,.step,.stp" /></label>
+          </div>
+        </fieldset>
+
+        <ContactFields />
+        <div class="status" role="status" aria-live="polite"></div>
+        <button class="btn" type="submit">Send Quote Request</button>
+        <p class="hint">Prefer to talk? Call or text <a href={`tel:${site.phoneRaw}`}>{site.phone}</a>, {site.hours}.</p>
+      </form>
+    </div>
+  </section>
+  <FormScript />
+  <script>
+    // Show the sanitary fields when that choice is picked, and honor ?type= in the link.
+    const sanitary = document.getElementById('sanitaryFields')!;
+    const radios = document.querySelectorAll<HTMLInputElement>('input[name=projectType]');
+    const sync = () => { sanitary.hidden = !document.querySelector<HTMLInputElement>('input[name=projectType]:checked')?.value.startsWith('sanitary'); };
+    radios.forEach((r) => r.addEventListener('change', sync));
+    const t = new URLSearchParams(location.search).get('type');
+    if (t) { const r = [...radios].find((x) => x.value === t); if (r) { r.checked = true; sync(); } }
+  </script>
+</Base>

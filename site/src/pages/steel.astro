@@ -1,0 +1,30 @@
+---
+import AreaPage from '../components/AreaPage.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/data.js';
+---
+{site.steelEnabled ? (
+  <AreaPage
+    areaKey="steel"
+    heading="Custom steel fabrication"
+    intro="Structural and architectural steel for decks, walkways, stairs and railings, finished for North Idaho weather."
+    seoDescription="Custom steel fabrication in Naples, Idaho: railings, stairs, walkways and structural steel. Request a quote."
+    bullets={[
+      'Horizontal-bar railings',
+      'Stairs, including spiral stairs',
+      'Walkways, decks and support frames',
+      'Painted or powder-coated finishes',
+      'Custom brackets and structural work',
+    ]}
+    whoFor="Homeowners, builders and contractors who need steel railings, stairs and structures fabricated to fit the job."
+    videos={['v08']}
+  />
+) : (
+  <Base title="Steel Fabrication" noindex={true}>
+    <section class="page-hero"><div class="wrap"><h1>Steel work is on hold right now</h1><p>{site.steelOffMessage}</p></div></section>
+    <section class="block"><div class="wrap">
+      <p><a class="btn" href="/quote/">Tell us about your project</a></p>
+      <p>Looking for sanitary stainless or aluminum? <a href="/sanitary-welding/">Sanitary welding</a> &middot; <a href="/aluminum/">Aluminum</a> &middot; <a href="/handrails/">Handrails</a></p>
+    </div></section>
+  </Base>
+)}

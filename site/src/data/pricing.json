@@ -1,0 +1,41 @@
+{
+  "placeholder": true,
+  "_notes": "PLACEHOLDER PRICES, NOT REAL. The shop owner must set these before launch. Every number can be edited at /admin (or by hand). Dollar amounts are per linear foot unless noted. To offer another material, style, color or finish, set \"enabled\" to true on it. Anything with \"enabled\": false is hidden from customers.",
+  "estimateEnabled": true,
+  "rangePercent": 15,
+  "minimumJob": 750,
+  "materials": {
+    "aluminum": { "label": "Aluminum", "multiplier": 1.0, "enabled": true },
+    "stainless": { "label": "Stainless steel", "multiplier": 1.6, "enabled": false },
+    "steel": { "label": "Steel", "multiplier": 0.85, "enabled": false }
+  },
+  "styles": {
+    "cable": { "label": "Cable railing", "perFoot": 165, "enabled": true },
+    "pipe": { "label": "Round pipe / bar rail", "perFoot": 110, "enabled": false },
+    "picket": { "label": "Vertical pickets", "perFoot": 140, "enabled": false },
+    "horizontal": { "label": "Horizontal bars", "perFoot": 150, "enabled": false },
+    "glass": { "label": "Glass-mount posts", "perFoot": 210, "enabled": false },
+    "custom": { "label": "Custom / not sure", "perFoot": 160, "enabled": false }
+  },
+  "colors": {
+    "natural": { "label": "Natural aluminum", "perFoot": 0, "swatch": "#c9ced2", "enabled": true },
+    "black": { "label": "Black", "perFoot": 20, "swatch": "#1c1c1c", "enabled": true },
+    "white": { "label": "White", "perFoot": 20, "swatch": "#f5f5f2", "enabled": true },
+    "bronze": { "label": "Bronze", "perFoot": 20, "swatch": "#6a4e3b", "enabled": true },
+    "custom": { "label": "Other / custom color", "perFoot": 28, "swatch": "", "enabled": true }
+  },
+  "locations": {
+    "flat": { "label": "Flat run (deck, balcony, walkway)", "multiplier": 1.0 },
+    "stairs": { "label": "Stairs", "multiplier": 1.2 },
+    "both": { "label": "Both stairs and flat", "multiplier": 1.1 }
+  },
+  "finishes": {
+    "none": { "label": "Standard finish", "perFoot": 0, "enabled": true },
+    "brushed": { "label": "Brushed", "perFoot": 12, "enabled": false },
+    "polished": { "label": "Polished", "perFoot": 28, "enabled": false },
+    "paint": { "label": "Powder coat or paint", "perFoot": 20, "enabled": false }
+  },
+  "perCorner": 85,
+  "install": { "label": "Installation", "perFoot": 45 },
+  "outdoorSurchargePercent": 0
+}

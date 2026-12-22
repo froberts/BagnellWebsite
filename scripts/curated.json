@@ -1,0 +1,121 @@
+{
+ "_note": "The short list of photos shown on the website: finished products and the best welds only. Everything else stays in build-media. Edit this list, then run publish-media.mjs (photos) to change the site. Cable railing is aluminum (per the owner), so those albums sit under the aluminum area.",
+ "albums": [
+  {
+   "slug": "process-tanks-and-frames",
+   "area": "sanitary",
+   "title": "Tanks, Frames & Hoppers",
+   "handrail": false,
+   "blurb": "Finished stainless tanks, frames and hopper stands built for food and beverage production.",
+   "photos": [
+    "p103",
+    "p102",
+    "p012",
+    "p001"
+   ]
+  },
+  {
+   "slug": "sanitary-piping-installs",
+   "area": "sanitary",
+   "title": "Process Piping Installed",
+   "handrail": false,
+   "blurb": "Stainless process piping run to pumps and tanks in working food and beverage plants.",
+   "photos": [
+    "p082",
+    "p080",
+    "p083",
+    "p149",
+    "p160",
+    "p038",
+    "p104",
+    "p105"
+   ]
+  },
+  {
+   "slug": "sanitary-weld-detail",
+   "area": "sanitary",
+   "title": "Welds & Fittings",
+   "handrail": false,
+   "blurb": "Close-ups of clean TIG welds and finished fittings.",
+   "photos": [
+    "p018",
+    "p100",
+    "p048",
+    "p047",
+    "p074",
+    "p090",
+    "p093",
+    "p098"
+   ]
+  },
+  {
+   "slug": "boat-towers",
+   "area": "aluminum",
+   "title": "Boat Towers & Canopy Frames",
+   "handrail": false,
+   "blurb": "Custom aluminum towers, rod-holder racks and canopy frames for fishing boats.",
+   "photos": [
+    "p372",
+    "p371",
+    "p182",
+    "p193",
+    "p205",
+    "p365",
+    "p349",
+    "p178",
+    "p191"
+   ]
+  },
+  {
+   "slug": "aluminum-stairs",
+   "area": "aluminum",
+   "title": "Aluminum Stairs",
+   "handrail": false,
+   "blurb": "White-finished aluminum stairs with horizontal-bar railings.",
+   "photos": [
+    "p219",
+    "p225",
+    "p228"
+   ]
+  },
+  {
+   "slug": "cable-railing-forest-walkway",
+   "area": "aluminum",
+   "title": "Cable Railing: Walkway & Stairs",
+   "handrail": true,
+   "blurb": "Open cable railing along a forest walkway, deck and stairs.",
+   "photos": [
+    "p256",
+    "p235",
+    "p233",
+    "p262",
+    "p246"
+   ]
+  },
+  {
+   "slug": "cable-railing-balcony",
+   "area": "aluminum",
+   "title": "Cable Railing: Balcony",
+   "handrail": true,
+   "blurb": "Open cable railing wrapped around a two-story lookout building.",
+   "photos": [
+    "p302",
+    "p304",
+    "p310"
+   ]
+  },
+  {
+   "slug": "interior-stair-railings",
+   "area": "steel",
+   "title": "Interior Stair & Loft Railings",
+   "handrail": false,
+   "blurb": "Black steel horizontal-bar railing and a decorative spiral staircase.",
+   "photos": [
+    "p285",
+    "p289",
+    "p297",
+    "p298"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+# Decap CMS: simple admin for the shop owner. Saves changes to the site's git repository, which rebuilds the site.
+# SETUP NEEDED before this works: put the site in a GitHub repo, set `repo` below, and add a GitHub login
+# (Cloudflare Pages OAuth function or Netlify Identity). See README.md.
+backend:
+  name: github
+  repo: OWNER/REPO            # PLACEHOLDER: replace with the real GitHub repo
+  branch: main
+media_folder: site/public/uploads
+public_folder: /uploads
+
+collections:
+  - name: settings
+    label: Settings
+    files:
+      - name: site
+        label: Site settings (steel switch, contact info)
+        file: site/src/data/site.json
+        fields:
+          - { name: steelEnabled, label: "Show STEEL work on the website", widget: boolean, hint: "Turn OFF when the shop is full. Steel pages and quote options are hidden." }
+          - { name: steelOffMessage, label: "Message shown when steel is OFF", widget: text }
+          - { name: name, label: Business name, widget: string }
+          - { name: phone, label: Phone (display), widget: string }
+          - { name: phoneRaw, label: "Phone (digits for tap-to-call, e.g. +12085550100)", widget: string }
+          - { name: email, label: Email that receives display on site, widget: string }
+          - { name: streetAddress, label: Street address, widget: string }
+          - { name: hours, label: Hours, widget: string }
+          - { name: responseTime, label: "Reply time promise (e.g. 1 business day)", widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: city, label: City, widget: string }
+          - { name: state, label: State, widget: string }
+          - { name: postalCode, label: ZIP, widget: string }
+          - { name: siteUrl, label: Website address, widget: string }
+          - { name: turnstileSiteKey, label: "Turnstile site key (spam protection)", widget: string, required: false }
+          - name: featured
+            label: Featured photos (photo IDs)
+            widget: object
+            fields:
+              - { name: hero, label: Home hero, widget: string }
+              - { name: sanitary, label: Sanitary, widget: string }
+              - { name: aluminum, label: Aluminum, widget: string }
+              - { name: steel, label: Steel, widget: string }
+              - { name: handrails, label: Handrails, widget: string }
+          - { name: _notes, label: Notes, widget: hidden, required: false }
+      - name: pricing
+        label: Handrail pricing
+        file: site/src/data/pricing.json
+        fields:
+          - { name: placeholder, label: "Prices are still placeholders? (turn OFF once real prices are in)", widget: boolean }
+          - { name: estimateEnabled, label: "Show instant price estimate on the site", widget: boolean }
+          - { name: rangePercent, label: "Estimate range +/- percent", widget: number }
+          - { name: minimumJob, label: "Minimum job ($)", widget: number }
+          - { name: perCorner, label: "Price per corner/turn ($)", widget: number }
+          - name: materials
+            label: Material price multipliers (1.0 = base)
+            widget: object
+            fields:
+              - { name: stainless, label: Stainless, widget: object, fields: [{ name: label, widget: string }, { name: multiplier, widget: number, value_type: float }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: aluminum, label: Aluminum, widget: object, fields: [{ name: label, widget: string }, { name: multiplier, widget: number, value_type: float }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: steel, label: Steel, widget: object, fields: [{ name: label, widget: string }, { name: multiplier, widget: number, value_type: float }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+          - name: styles
+            label: Style base price per foot ($)
+            widget: object
+            fields:
+              - { name: pipe, label: Pipe, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: picket, label: Picket, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: horizontal, label: Horizontal, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: cable, label: Cable, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: glass, label: Glass, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: custom, label: Custom, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+          - name: colors
+            label: Colors (price per foot added, $)
+            widget: object
+            fields:
+              - { name: natural, label: "Natural aluminum", widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: swatch, label: "Swatch color (hex, e.g. #1c1c1c)", widget: string, required: false }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: black, label: "Black", widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: swatch, label: "Swatch color (hex, e.g. #1c1c1c)", widget: string, required: false }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: white, label: "White", widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: swatch, label: "Swatch color (hex, e.g. #1c1c1c)", widget: string, required: false }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: bronze, label: "Bronze", widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: swatch, label: "Swatch color (hex, e.g. #1c1c1c)", widget: string, required: false }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: custom, label: "Other / custom", widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: swatch, label: "Swatch color (hex, e.g. #1c1c1c)", widget: string, required: false }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+          - name: locations
+            label: Location multipliers
+            widget: object
+            fields:
+              - { name: flat, label: Flat, widget: object, fields: [{ name: label, widget: string }, { name: multiplier, widget: number, value_type: float }] }
+              - { name: stairs, label: Stairs, widget: object, fields: [{ name: label, widget: string }, { name: multiplier, widget: number, value_type: float }] }
+              - { name: both, label: Both, widget: object, fields: [{ name: label, widget: string }, { name: multiplier, widget: number, value_type: float }] }
+          - name: finishes
+            label: Finish price per foot ($)
+            widget: object
+            fields:
+              - { name: none, label: Standard, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: brushed, label: Brushed, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: polished, label: Polished, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+              - { name: paint, label: Paint/powder coat, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, widget: number }, { name: enabled, label: 'Offer this to customers?', widget: boolean, default: true }] }
+          - { name: install, label: Installation, widget: object, fields: [{ name: label, widget: string }, { name: perFoot, label: "Install price per foot ($)", widget: number }] }
+          - { name: outdoorSurchargePercent, label: "Outdoor surcharge (%)", widget: number }
+          - { name: _notes, widget: hidden, required: false }

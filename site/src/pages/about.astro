@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, thumb, full } from '../lib/data.js';
+---
+<Base title="About" description="About Bagnell Custom Metalworks, a welding and fabrication shop in Naples, Idaho.">
+  <section class="page-hero"><div class="wrap"><h1>About {site.name}</h1><p>A welding and fabrication shop in {site.city}, {site.state}.</p></div></section>
+  <section class="block">
+    <div class="wrap two-col">
+      <div>
+        <h2>Our shop</h2>
+        <p>We're a custom metalworks shop in {site.city}, Idaho. We specialize in sanitary stainless welding and aluminum fabrication, and we build handrails and railings for homes and businesses across the area.</p>
+        <p>Every project is built to fit. Send us your drawings, a sketch or a few photos and we'll work out the best way to build it.</p>
+        <p class="note">DRAFT: owner to add the shop's story, how long they've been in business, team, equipment and service area before launch.</p>
+        <p><a class="btn" href="/quote/">Request a Quote</a></p>
+      </div>
+      <div>
+        <img src={full(site.featured.sanitary)} alt="Close-up of a TIG weld on stainless steel" width="800" height="600" style="border-radius:10px" loading="lazy" />
+      </div>
+    </div>
+  </section>
+</Base>

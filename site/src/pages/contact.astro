@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/data.js';
+---
+<Base title="Contact" description={`Contact ${site.name} in ${site.city}, Idaho. Call, text or request a quote online.`}>
+  <section class="page-hero"><div class="wrap"><h1>Contact us</h1><p>Call, text, or send us the details of your project.</p></div></section>
+  <section class="block">
+    <div class="wrap two-col">
+      <div>
+        <h2>{site.name}</h2>
+        <p>{site.city}, {site.state}</p>
+        <p><strong>Call or text:</strong> <a href={`tel:${site.phoneRaw}`}>{site.phone}</a></p>
+        <p><strong>Hours:</strong> {site.hours}</p>
+        <p><strong>Where we work:</strong> {site.serviceArea}. We come to you.</p>
+        <p><a href={site.facebookUrl} rel="noopener" target="_blank">Facebook</a> &middot; <a href={site.instagramUrl} rel="noopener" target="_blank">Instagram</a></p>
+        <p><a class="btn" href="/quote/">Request a Quote</a></p>
+      </div>
+      <div>
+        <h2>Fastest way to a price</h2>
+        <ul class="ticks">
+          <li>Need a railing price? <a href="/handrails/#calculator">Use the handrail estimator.</a></li>
+          <li>Sanitary or custom work? <a href="/quote/">Send us the details and any drawings.</a></li>
+        </ul>
+        <p>We share our shop address once we are working on your quote.</p>
+      </div>
+    </div>
+  </section>
+</Base>

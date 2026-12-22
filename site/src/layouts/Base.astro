@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { site, areas } from '../lib/data.js';
+const { title, description = site.tagline, noindex = false, image } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Naples, Idaho`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.tagline,
+  telephone: site.phoneRaw,
+  areaServed: 'Northern Idaho',
+  url: site.siteUrl,
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.state, postalCode: site.postalCode, addressCountry: 'US' },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' }],
+};
+const nav = [
+  { href: areas.sanitary.path, label: 'Sanitary Welding' },
+  { href: areas.aluminum.path, label: 'Aluminum' },
+  ...(site.steelEnabled ? [{ href: areas.steel.path, label: 'Steel' }] : []),
+  { href: '/handrails/', label: 'Handrails' },
+  { href: '/work/', label: 'Our Work' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label={site.name + ' home'}>
+          <span>{site.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="cta-group">
+          <a class="phone" href={`tel:${site.phoneRaw}`}>{site.phone}</a>
+          <a class="btn" href="/quote/">Get a Quote</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <p class="brand-line"><strong>{site.name}</strong></p>
+          <p>{site.city}, {site.state} {site.postalCode}</p>
+          <p>Call or text: <a href={`tel:${site.phoneRaw}`}>{site.phone}</a></p>
+          <p>{site.hours}</p>
+          <p>{site.serviceArea}.</p>
+          <p><a href={site.facebookUrl} rel="noopener" target="_blank">Facebook</a> &middot; <a href={site.instagramUrl} rel="noopener" target="_blank">Instagram</a></p>
+        </div>
+        <div>
+          <p class="brand-line">Services</p>
+          <ul>
+            <li><a href={areas.sanitary.path}>Sanitary Stainless Welding</a></li>
+            <li><a href={areas.aluminum.path}>Aluminum Fabrication</a></li>
+            {site.steelEnabled && <li><a href={areas.steel.path}>Steel Fabrication</a></li>}
+            <li><a href="/handrails/">Custom Handrails</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="brand-line">Get started</p>
+          <ul>
+            <li><a href="/quote/">Request a quote</a></li>
+            <li><a href="/handrails/#calculator">Handrail price estimate</a></li>
+            <li><a href="/work/">See our work</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap legal">&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</div>
+    </footer>
+
+    <div class="sticky-bar" role="region" aria-label="Quick contact">
+      <a href={`tel:${site.phoneRaw}`}>Call or Text</a>
+      <a class="primary" href="/quote/">Get a Quote</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<script>
+  // Submits any <form data-quote> to /api/quote and shows the result.
+  document.querySelectorAll<HTMLFormElement>('form[data-quote]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'status';
+      const files = form.querySelector<HTMLInputElement>('input[type=file]')?.files;
+      let total = 0;
+      for (const f of files ?? []) total += f.size;
+      if (total > 8 * 1024 * 1024) { status.textContent = 'Files are too large (8 MB total). Please send smaller photos or email them to us.'; status.classList.add('err'); return; }
+      btn.disabled = true;
+      const label = btn.textContent;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/quote', { method: 'POST', body: new FormData(form) });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) { window.location.href = '/thank-you/?t=' + encodeURIComponent(form.dataset.quote!); return; }
+        throw new Error(data.error || 'Something went wrong.');
+      } catch (err) {
+        status.textContent = (err as Error).message + ' You can also call or text us.';
+        status.classList.add('err');
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    });
+  });
+</script>

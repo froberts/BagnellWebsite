@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/data.js';
+---
+<Base title="Thank You" noindex={true}>
+  <section class="page-hero"><div class="wrap"><h1>Thank you. We got your request.</h1><p>We'll be in touch within {site.responseTime}. Our hours are {site.hours}.</p></div></section>
+  <section class="block"><div class="wrap">
+    <p>Need us sooner? Call <a href={`tel:${site.phoneRaw}`}>{site.phone}</a>.</p>
+    <p><a class="btn dark" href="/work/">Browse our work</a></p>
+  </div></section>
+  <script>
+    // Conversion event for analytics (GA4 / similar) once it is added.
+    const t = new URLSearchParams(location.search).get('t');
+    (window as any).dataLayer?.push({ event: 'quote_submitted', form_type: t });
+    (window as any).gtag?.('event', 'generate_lead', { form_type: t });
+  </script>
+</Base>

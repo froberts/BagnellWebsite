@@ -1,0 +1,29 @@
+{
+  "name": "Bagnell Custom Metalworks",
+  "shortName": "Bagnell Metalworks",
+  "tagline": "Sanitary stainless welding, aluminum fabrication and custom handrails in North Idaho.",
+  "city": "Naples",
+  "state": "ID",
+  "postalCode": "83847",
+  "streetAddress": "PLACEHOLDER street address",
+  "phone": "(208) 217-1130",
+  "phoneRaw": "+12082171130",
+  "email": "",
+  "hours": "Mon–Fri, 9:00 am – 5:00 pm (closed holidays)",
+  "siteUrl": "https://www.example.com",
+  "steelEnabled": true,
+  "steelOffMessage": "We're currently focused on stainless and aluminum projects. Steel work is paused while our schedule is full. Send us the details and we'll let you know when we can take it on.",
+  "responseTime": "1 business day",
+  "turnstileSiteKey": "",
+  "featured": {
+    "sanitary": "p012",
+    "aluminum": "p372",
+    "steel": "p285",
+    "handrails": "p235",
+    "hero": "p103"
+  },
+  "_notes": "The shop's email is not shown on the site (customers use the quote form, call or text). The street address is not shown; the shop shares it once a quote is under way. Phone, hours, service area and social links were confirmed by the shop. Site URL is a placeholder until there is a domain. Edit through /admin or by hand.",
+  "serviceArea": "Mobile welding across northern Idaho, within about a 2–3 hour drive of Naples",
+  "facebookUrl": "https://www.facebook.com/BCMWeld/",
+  "instagramUrl": "https://www.instagram.com/bagnell_custom_metalworks/"
+}

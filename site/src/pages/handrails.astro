@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactFields from '../components/ContactFields.astro';
+import FormScript from '../components/FormScript.astro';
+import { site, pricing, handrailAlbums, thumb, full } from '../lib/data.js';
+// Only options marked "enabled" in pricing.json are offered. Today: aluminum, cable railing.
+const on = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v.enabled !== false));
+const materials = Object.entries(on(pricing.materials)).filter(([k]) => site.steelEnabled || k !== 'steel');
+const styles = Object.entries(on(pricing.styles));
+const colors = Object.entries(on(pricing.colors));
+const finishes = Object.entries(on(pricing.finishes));
+const cfg = { ...pricing, materials: Object.fromEntries(materials), styles: Object.fromEntries(styles), colors: Object.fromEntries(colors), finishes: Object.fromEntries(finishes) };
+const showcase = handrailAlbums.slice(0, 3);
+---
+<Base title="Custom Handrails & Railings" description="Custom aluminum cable handrails in Naples, Idaho. Get an instant price estimate, choose your color and request a firm quote." image={full(site.featured.handrails)}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Custom handrails and railings</h1>
+      <p>Aluminum cable railings, made to fit your stairs, deck or balcony. Get a ballpark price in about a minute, then request a firm quote.</p>
+      <p style="margin-top:1.2rem"><a class="btn" href="#calculator">Estimate My Railing</a> <a class="btn ghost" href="/quote/?type=handrail">Skip to a Quote Request</a></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Railings we've built</h2>
+      <div class="grid three">
+        {showcase.map((a) => (
+          <a class="card" href={`/work/${a.slug}/`} style="text-decoration:none;color:inherit">
+            <img src={thumb(a.photos[0].id)} alt={a.title} loading="lazy" width="480" height="480" />
+            <div class="body"><h3>{a.title}</h3><p>{a.blurb}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="calculator">
+    <div class="wrap">
+      <h2>Handrail price estimate</h2>
+      <p>Cable railing is what we do best, and it is the only style this estimate prices. Answer a few questions for a ballpark range. It is an estimate, not a final price. We confirm after reviewing your project.</p>
+      <form class="quote" data-quote="handrail" id="hr" method="post" action="/api/quote" enctype="multipart/form-data">
+        <input type="hidden" name="formType" value="handrail" />
+        <input type="hidden" name="estimateLow" id="estLowField" />
+        <input type="hidden" name="estimateHigh" id="estHighField" />
+        {/* Material and style pickers only appear once a second option is switched on in pricing.json. */}
+        {materials.length > 1
+          ? <fieldset><legend>Material</legend><div class="choices">{materials.map(([k, m], i) => <label><input type="radio" name="material" value={k} required checked={i === 0} /> {m.label}</label>)}</div></fieldset>
+          : <input type="hidden" name="material" value={materials[0]?.[0]} />}
+        {styles.length > 1
+          ? <fieldset><legend>Style</legend><div class="choices">{styles.map(([k, s], i) => <label><input type="radio" name="style" value={k} required checked={i === 0} /> {s.label}</label>)}</div></fieldset>
+          : <input type="hidden" name="style" value={styles[0]?.[0]} />}
+        {materials.length === 1 && styles.length === 1 && (
+          <p class="spec-line"><strong>{materials[0][1].label} {styles[0][1].label.toLowerCase()}</strong></p>
+        )}
+        <fieldset>
+          <legend>Size and location</legend>
+          <div class="row">
+            <label>Approx. total length (feet)<input name="feet" type="number" min="1" max="2000" step="1" required inputmode="numeric" /></label>
+            <label>Number of corners / turns<input name="corners" type="number" min="0" max="100" value="0" inputmode="numeric" /></label>
+          </div>
+          <div class="row" style="margin-top:1rem">
+            <label>Where is it?
+              <select name="location">{Object.entries(pricing.locations).map(([k, l]) => <option value={k}>{l.label}</option>)}</select>
+            </label>
+            <label>Indoors or outdoors?
+              <select name="setting"><option value="outdoor">Outdoors</option><option value="indoor">Indoors</option></select>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Color and installation</legend>
+          <div class="choices swatches" role="radiogroup" aria-label="Railing color">
+            {colors.map(([k, c], i) => (
+              <label>
+                <input type="radio" name="color" value={k} required checked={i === 0} />
+                <span class={c.swatch ? 'swatch' : 'swatch other'} style={c.swatch ? `background:${c.swatch}` : undefined} aria-hidden="true"></span> {c.label}
+              </label>
+            ))}
+          </div>
+          <div class="row" style="margin-top:1rem">
+            {finishes.length > 1
+              ? <label>Finish <select name="finish">{finishes.map(([k, f]) => <option value={k}>{f.label}</option>)}</select></label>
+              : <input type="hidden" name="finish" value={finishes[0]?.[0] ?? 'none'} />}
+            <label>Installation
+              <select name="install"><option value="no">Fabricate only (I'll install it)</option><option value="yes">Fabricate and install</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        {pricing.estimateEnabled && (
+          <div class="estimate" id="estimate" aria-live="polite">
+            <p>Estimated range</p>
+            <p class="amount" id="estAmount">Enter your length to see an estimate</p>
+            <p id="estNote" class="hint" style="color:#cbd3d9"></p>
+          </div>
+        )}
+
+        <fieldset>
+          <legend>Want a firm quote? Send it to us</legend>
+          <label>Anything else we should know? <small>(optional)</small><textarea name="details" rows="3" placeholder="Code requirements, attachment surface, height, deadline…"></textarea></label>
+          <label style="margin-top:1rem">Photos or sketch <small>(optional, up to 8 MB total)</small><input type="file" name="files" multiple accept="image/*,.pdf" /></label>
+        </fieldset>
+
+        <ContactFields />
+        <div class="status" role="status" aria-live="polite"></div>
+        <button class="btn" type="submit">Request My Firm Quote</button>
+        <p class="hint">Final pricing depends on measurements, site conditions, local code requirements and material costs.</p>
+      </form>
+      <script type="application/json" id="pricing-data" set:html={JSON.stringify(cfg)} />
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Have a different kind of railing in mind?</h2>
+      <p>We will build other kinds of railing too, but cable is our specialty and the online estimate only prices cable. Describe your project and we'll tell you what we can do. <a href="/quote/?type=handrail">Request a quote</a> or call <a href={`tel:${site.phoneRaw}`}>{site.phone}</a>.</p>
+    </div>
+  </section>
+
+  <FormScript />
+  <script>
+    const el = (id: string) => document.getElementById(id)!;
+    const form = el('hr') as HTMLFormElement;
+    const p = JSON.parse(el('pricing-data').textContent!);
+    const fmt = (n: number) => '$' + Math.round(n / 10) * 10;
+    const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | RadioNodeList).value;
+    function calc() {
+      const feet = +val('feet'); if (!feet || feet < 1) return;
+      const mat = p.materials[val('material')], sty = p.styles[val('style')], loc = p.locations[val('location')], fin = p.finishes[val('finish')], col = p.colors[val('color')];
+      if (!mat || !sty || !loc) return;
+      let t = feet * sty.perFoot * mat.multiplier * loc.multiplier + feet * ((fin?.perFoot || 0) + (col?.perFoot || 0)) + (+val('corners') || 0) * p.perCorner;
+      if (val('install') === 'yes') t += feet * p.install.perFoot;
+      if (val('setting') === 'outdoor') t *= 1 + (p.outdoorSurchargePercent || 0) / 100;
+      t = Math.max(t, p.minimumJob);
+      const lo = t * (1 - p.rangePercent / 100), hi = t * (1 + p.rangePercent / 100);
+      (el('estLowField') as HTMLInputElement).value = String(Math.round(lo));
+      (el('estHighField') as HTMLInputElement).value = String(Math.round(hi));
+      if (p.estimateEnabled) {
+        el('estAmount').textContent = `${fmt(lo)} – ${fmt(hi)}`;
+        el('estNote').textContent = t === p.minimumJob ? 'Small jobs are subject to a minimum charge.' : 'Ballpark only. We confirm after reviewing your project.';
+      }
+    }
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    calc();
+  </script>
+</Base>

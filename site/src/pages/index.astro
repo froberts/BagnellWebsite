@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, areas, albums, thumb, full, albumsFor, photoCount } from '../lib/data.js';
+const f = site.featured;
+const cards = [
+  { key: 'sanitary', img: f.sanitary, text: 'Clean, crevice-free stainless welds for food, beverage and process equipment: tanks, piping, tri-clamp fittings and more.' },
+  { key: 'aluminum', img: f.aluminum, text: 'Custom aluminum fabrication, from boat towers and rod-holder racks to stairs and railings built to last outdoors.' },
+  ...(site.steelEnabled ? [{ key: 'steel', img: f.steel, text: 'Structural steel, decks, walkways and heavy railing work, finished to hold up to North Idaho weather.' }] : []),
+];
+---
+<Base description="Sanitary stainless welding, aluminum fabrication and custom handrails from Bagnell Custom Metalworks in Naples, Idaho. Request a quote today." image={full(f.hero)}>
+  <section class="hero">
+    <img class="bg" src={full(f.hero)} alt="" fetchpriority="high" />
+    <div class="wrap">
+      <h1>Welding and metal fabrication done right, in Naples, Idaho.</h1>
+      <p class="lead">Sanitary stainless welding for food and beverage producers, custom aluminum fabrication, and handrails built to your project.</p>
+      <div class="actions">
+        <a class="btn" href="/quote/">Request a Quote</a>
+        <a class="btn ghost" href="/handrails/#calculator">Estimate Handrail Cost</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <ul class="trust">
+        <li><strong>Sanitary-grade welds</strong><br />Smooth, clean joints on stainless process equipment.</li>
+        <li><strong>Custom work</strong><br />Built to your drawings, measurements or idea.</li>
+        <li><strong>Mobile across North Idaho</strong><br />Based in Naples. We travel to jobs within about a 2–3 hour drive. {site.hours}.</li>
+        <li><strong>Fast, clear quotes</strong><br />We reply within {site.responseTime}.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <h2>What we build</h2>
+      <div class="grid three">
+        {cards.map((c) => (
+          <article class="card">
+            <img src={thumb(c.img)} alt={`${areas[c.key].title} example`} loading="lazy" width="480" height="480" />
+            <div class="body">
+              <h3>{areas[c.key].title}</h3>
+              <p>{c.text}</p>
+              <a class="more" href={areas[c.key].path}>Learn more &rarr;</a>
+            </div>
+          </article>
+        ))}
+        <article class="card">
+          <img src={thumb(f.handrails)} alt="Custom cable railing example" loading="lazy" width="480" height="480" />
+          <div class="body">
+            <h3>Custom Handrails</h3>
+            <p>Aluminum cable railings built to fit your stairs, deck or balcony. Pick your color and get an instant price estimate online.</p>
+            <a class="more" href="/handrails/">Price your railing &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Recent work</h2>
+      <p>{photoCount(albums)} photos from real projects. Browse by service.</p>
+      <div class="grid three">
+        {albums.filter((_, i) => i % 3 === 0).slice(0, 3).map((a) => (
+          <a class="card" href={`/work/${a.slug}/`} style="text-decoration:none;color:inherit">
+            <img src={thumb(a.photos[0].id)} alt={a.title} loading="lazy" width="480" height="480" />
+            <div class="body"><h3>{a.title}</h3><p>{a.blurb}</p></div>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:1.5rem"><a class="btn dark" href="/work/">See all our work</a></p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Have a project? Let's talk.</h2>
+      <p>Tell us what you need and we'll reply within {site.responseTime}.</p>
+      <p><a class="btn" href="/quote/">Request a Quote</a></p>
+    </div>
+  </section>
+</Base>

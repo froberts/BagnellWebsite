@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { albums, areas, full } from '../../lib/data.js';
+export function getStaticPaths() {
+  return albums.map((a) => ({ params: { album: a.slug }, props: { album: a } }));
+}
+const { album } = Astro.props;
+const info = areas[album.area];
+---
+<Base title={album.title} description={`${album.blurb} Photos from Bagnell Custom Metalworks.`} image={full(album.photos[0].id)}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p><a href="/work/" style="color:#ffb36b">&larr; All work</a></p>
+      <h1>{album.title}</h1>
+      <p>{album.blurb}</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <Gallery photos={album.photos} label={album.title} />
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Need {album.handrail ? 'a railing' : 'something similar'}?</h2>
+      <p>
+        <a class="btn" href={album.handrail ? '/handrails/#calculator' : `/quote/?type=${album.area}`}>{album.handrail ? 'Estimate Your Handrail' : 'Request a Quote'}</a>
+        &nbsp;<a class="btn dark" href={info.path}>About {info.short}</a>
+      </p>
+    </div>
+  </section>
+</Base>
