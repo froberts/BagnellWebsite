@@ -143,9 +143,23 @@ input, select, textarea { font: inherit; padding: .65rem .75rem; border: 1px sol
   .brand { font-size: 1.1rem; }
   .site-header nav { flex: none; margin: 0 -1rem; padding: 0 1rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .site-header nav::-webkit-scrollbar { display: none; }
-  .site-header ul { flex-wrap: nowrap; gap: 1.2rem; white-space: nowrap; }
-  .site-header nav a { display: inline-block; padding: .45rem 0; }
+  .site-header ul { flex-wrap: nowrap; gap: .5rem; white-space: nowrap; padding: .15rem 0 .3rem; }
+  .site-header nav a { display: inline-block; padding: .45rem .85rem; border: 1px solid #5b6b78; border-radius: 8px; background: rgba(255,255,255,.06); font-size: .95rem; }
+  .site-header nav a:hover, .site-header nav a[aria-current] { border-color: var(--accent); background: rgba(255,255,255,.12); }
+  .site-header nav a[aria-current] { color: #fff; font-weight: 700; }
   .thumbs { grid-template-columns: repeat(2, 1fr); gap: .4rem; }
   .estimate .amount { font-size: 1.6rem; line-height: 1.25; }
   .spec-line { margin-bottom: .5rem; }
+  .page-hero { padding: 1.5rem 0 1.75rem; }
+  .page-hero p { font-size: 1.02rem; }
+  section.block { padding: 2rem 0; }
+  /* album cards: photo on the left, title on the right, so the lists stay short */
+  .card.compact { flex-direction: row; align-items: stretch; }
+  .card.compact img { width: 38%; aspect-ratio: 1; flex: none; height: auto; }
+  .card.compact .body { padding: .8rem 1rem; gap: .25rem; justify-content: center; }
+  .card.compact h3 { font-size: 1.05rem; margin: 0; }
+  .card.compact p { display: none; }
+  /* videos: keep tall phone clips from filling the whole screen */
+  video.clip { max-height: 65vh; }
+  .grid.two { grid-template-columns: 1fr; }
 }
