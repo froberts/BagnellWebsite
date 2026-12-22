@@ -97,5 +97,20 @@ const path = Astro.url.pathname;
       <a href={`tel:${site.phoneRaw}`}>Call or Text</a>
       <a class="primary" href="/quote/">Get a Quote</a>
     </div>
+      <script>
+      // Phone only: hide the header while scrolling down, show it again on any scroll up.
+      const header = document.querySelector('.site-header');
+      const phone = window.matchMedia('(max-width: 760px)');
+      let last = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (!header || !phone.matches) { header?.classList.remove('hide'); last = y; return; }
+        if (y < 60) header.classList.remove('hide');
+        else if (y > last + 6) header.classList.add('hide');
+        else if (y < last - 6) header.classList.remove('hide');
+        last = y;
+      }, { passive: true });
+      phone.addEventListener('change', () => header?.classList.remove('hide'));
+    </script>
   </body>
 </html>
